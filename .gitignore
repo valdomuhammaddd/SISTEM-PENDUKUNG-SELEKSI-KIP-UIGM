@@ -1,0 +1,17 @@
+# Environment
+.env
+
+# Uploads (keep folder, ignore files)
+storage/uploads/*
+!storage/uploads/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
