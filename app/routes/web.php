@@ -65,6 +65,7 @@ $router->get('/petugas/pendaftaran', [$petugas, 'pendaftaran']);
 $router->get('/petugas/detail', [$petugas, 'detailValidasi']);
 $router->post('/petugas/konfirmasi', [$petugas, 'konfirmasi']);
 $router->post('/petugas/tolak', [$petugas, 'tolak']);
+$router->post('/petugas/jadwal-tes', [$petugas, 'saveJadwalTes']);
 $router->get('/petugas/kriteria', [$petugas, 'kriteria']);
 $router->post('/petugas/kriteria', [$petugas, 'saveKriteria']);
 $router->get('/petugas/dokumen', [$petugas, 'viewDokumen']);

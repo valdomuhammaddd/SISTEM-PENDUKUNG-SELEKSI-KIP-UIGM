@@ -72,6 +72,8 @@ CREATE TABLE pengajuan_kip (
                         'diterima'
                     ) NOT NULL DEFAULT 'draft',
     catatan_tolak    TEXT         DEFAULT NULL,
+    jadwal_tes      DATETIME     DEFAULT NULL COMMENT 'Jadwal tes tertulis & wawancara',
+    lokasi_tes      VARCHAR(255) DEFAULT NULL,
     tanggal_daftar  DATETIME     DEFAULT NULL,
     tanggal_kirim   DATETIME     DEFAULT NULL,
     created_at      TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,

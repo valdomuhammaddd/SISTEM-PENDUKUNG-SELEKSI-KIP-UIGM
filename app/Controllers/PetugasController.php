@@ -140,6 +140,50 @@ class PetugasController extends Controller
         $this->redirect('/petugas/pendaftaran');
     }
 
+    public function saveJadwalTes(): void
+    {
+        AuthMiddleware::requireRole('petugas_kip');
+
+        $id = (int) $this->inputString('id');
+        $pengajuan = PengajuanKip::findById($id);
+
+        if ($pengajuan === null) {
+            Session::flash('error', 'Pengajuan tidak ditemukan.');
+            $this->redirect('/petugas/pendaftaran');
+        }
+
+        if ($pengajuan['status'] !== 'dikonfirmasi') {
+            Session::flash('error', 'Jadwal tes hanya dapat diatur untuk pengajuan berstatus Dikonfirmasi.');
+            $this->redirect('/petugas/detail?id=' . $id);
+        }
+
+        $jadwalRaw = trim($this->inputString('jadwal_tes'));
+        $lokasi = trim($this->inputString('lokasi_tes'));
+
+        if ($jadwalRaw === '' || $lokasi === '') {
+            Session::flash('error', 'Jadwal dan lokasi tes wajib diisi.');
+            $this->redirect('/petugas/detail?id=' . $id);
+        }
+
+        $jadwalTes = str_replace('T', ' ', $jadwalRaw);
+        if (strlen($jadwalTes) === 16) {
+            $jadwalTes .= ':00';
+        }
+
+        $dt = \DateTime::createFromFormat('Y-m-d H:i:s', $jadwalTes)
+            ?: \DateTime::createFromFormat('Y-m-d H:i', $jadwalTes);
+
+        if ($dt === false) {
+            Session::flash('error', 'Format jadwal tes tidak valid.');
+            $this->redirect('/petugas/detail?id=' . $id);
+        }
+
+        PengajuanKip::updateJadwalTes($id, $dt->format('Y-m-d H:i:s'), $lokasi);
+
+        Session::flash('success', 'Jadwal tes berhasil disimpan.');
+        $this->redirect('/petugas/detail?id=' . $id);
+    }
+
     public function kriteria(): void
     {
         AuthMiddleware::requireRole('petugas_kip');
