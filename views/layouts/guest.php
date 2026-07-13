@@ -1,26 +1,32 @@
+<?php
+use App\Core\App;
+$logoUrl = App::asset('asset/logo_uigm.png');
+?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($title ?? 'SPK KIP Kuliah') ?> — <?= htmlspecialchars(\App\Core\App::config('institution')) ?></title>
-    <link rel="stylesheet" href="<?= htmlspecialchars(\App\Core\App::asset('assets/css/app.css')) ?>">
+    <?php require dirname(__DIR__) . '/partials/design_head.php'; ?>
 </head>
-<body class="guest-page">
-    <header class="guest-header">
-        <div class="guest-logo" aria-hidden="true">U</div>
-        <div class="guest-brand">
-            <h1><?= htmlspecialchars(\App\Core\App::config('institution')) ?></h1>
-            <p><?= htmlspecialchars(\App\Core\App::config('subtitle')) ?></p>
-        </div>
-    </header>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<header class="bg-surface border-b border-outline-variant z-50 no-print">
+    <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 max-w-7xl mx-auto">
+        <a href="<?= htmlspecialchars(App::url('/')) ?>" class="flex items-center gap-md">
+            <img src="<?= htmlspecialchars($logoUrl) ?>" alt="UIGM Logo" class="h-10 w-auto object-contain">
+            <span class="text-headline-sm font-bold text-primary">SPK KIP Kuliah</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-xl">
+            <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="<?= htmlspecialchars(App::url('/login')) ?>">Login</a>
+            <a class="text-label-md text-on-surface-variant hover:text-primary transition-colors" href="<?= htmlspecialchars(App::url('/register')) ?>">Registrasi</a>
+        </nav>
+    </div>
+</header>
 
-    <main class="guest-main">
-        <?= $content ?>
-    </main>
+<main class="flex-grow">
+    <?= $content ?>
+</main>
 
-    <footer class="guest-footer">
-        &copy; <?= date('Y') ?> <?= htmlspecialchars(\App\Core\App::config('institution')) ?>. Hak cipta dilindungi.
-    </footer>
+<footer class="border-t border-outline-variant py-lg text-center text-label-sm text-outline no-print">
+    &copy; <?= date('Y') ?> <?= htmlspecialchars(App::config('institution')) ?>. Hak cipta dilindungi.
+</footer>
 </body>
 </html>

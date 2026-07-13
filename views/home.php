@@ -1,76 +1,73 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars(\App\Core\App::config('name')) ?></title>
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: #f5f5f5; color: #111; line-height: 1.6; }
-        .container { max-width: 720px; margin: 3rem auto; padding: 0 1.5rem; }
-        .card { background: #fff; border: 1px solid #111; padding: 2rem; }
-        h1 { font-size: 1.25rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .25rem; }
-        .subtitle { color: #666; font-size: .875rem; margin-bottom: 1.5rem; }
-        .badge { display: inline-block; padding: .25rem .75rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; }
-        .badge-ok { background: #111; color: #fff; }
-        .badge-fail { background: #dc2626; color: #fff; }
-        .badge-warn { background: #e5e5e5; color: #111; }
-        dl { margin-top: 1.5rem; }
-        dt { font-size: .75rem; text-transform: uppercase; color: #666; margin-top: 1rem; }
-        dd { font-weight: 600; }
-        .error { color: #dc2626; font-size: .875rem; margin-top: .5rem; }
-        ul { margin-top: 1rem; padding-left: 1.25rem; font-size: .875rem; }
-        footer { margin-top: 2rem; text-align: center; font-size: .75rem; color: #999; }
-    </style>
+    <?php
+    use App\Core\App;
+    $title = App::config('name');
+    require __DIR__ . '/partials/design_head.php';
+    $logoUrl = App::asset('asset/logo_uigm.png');
+    ?>
 </head>
-<body>
-    <div class="container">
-        <div class="card">
-            <h1><?= htmlspecialchars(\App\Core\App::config('name')) ?></h1>
-            <p class="subtitle"><?= htmlspecialchars(\App\Core\App::config('subtitle')) ?></p>
+<body class="bg-surface text-on-surface min-h-screen">
+<header class="bg-surface border-b border-outline-variant">
+    <div class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop h-16 flex items-center gap-md">
+        <img src="<?= htmlspecialchars($logoUrl) ?>" alt="UIGM Logo" class="h-10 w-auto object-contain">
+        <span class="text-headline-sm font-bold text-primary">SPK KIP Kuliah</span>
+    </div>
+</header>
+<main class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop py-2xl">
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl">
+        <h1 class="text-headline-md text-primary mb-xs"><?= htmlspecialchars(App::config('name')) ?></h1>
+        <p class="text-body-sm text-on-surface-variant mb-xl"><?= htmlspecialchars(App::config('subtitle')) ?></p>
 
-            <p>
-                <strong>Phase 1</strong> — Database Architecture &amp; Core Setup
-                <?php if ($dbStatus === 'connected'): ?>
-                    <span class="badge badge-ok">Siap</span>
-                <?php elseif ($dbStatus === 'failed'): ?>
-                    <span class="badge badge-fail">DB Error</span>
-                <?php else: ?>
-                    <span class="badge badge-warn">Pending</span>
-                <?php endif; ?>
-            </p>
-
-            <dl>
-                <dt>Institusi</dt>
-                <dd><?= htmlspecialchars(\App\Core\App::config('institution')) ?></dd>
-
-                <dt>Status Database</dt>
-                <dd><?= htmlspecialchars($dbStatus) ?></dd>
-
-                <?php if ($dbStatus === 'connected'): ?>
-                    <dt>Kriteria Terdaftar</dt>
-                    <dd><?= $kriteriaCount ?> kriteria (C1–C5)</dd>
-
-                    <dt>Mulai Aplikasi</dt>
-                    <dd><a href="<?= htmlspecialchars(\App\Core\App::url('/login')) ?>">Login ke Sistem &rarr;</a></dd>
-                <?php endif; ?>
-
-                <?php if ($dbError): ?>
-                    <dt>Error</dt>
-                    <dd class="error"><?= htmlspecialchars($dbError) ?></dd>
-                <?php endif; ?>
-            </dl>
-
-            <?php if ($dbStatus === 'failed'): ?>
-                <ul>
-                    <li>Import <code>database.sql</code> ke MySQL</li>
-                    <li>Sesuaikan kredensial di <code>config/database.php</code></li>
-                    <li>Refresh halaman ini</li>
-                </ul>
+        <div class="flex items-center gap-md mb-xl">
+            <span class="text-label-md text-on-surface-variant">Status Sistem</span>
+            <?php if ($dbStatus === 'connected'): ?>
+                <span class="px-md py-xs bg-primary text-on-primary text-label-sm font-bold rounded-full uppercase">Siap</span>
+            <?php elseif ($dbStatus === 'failed'): ?>
+                <span class="px-md py-xs bg-error text-on-error text-label-sm font-bold rounded-full uppercase">DB Error</span>
+            <?php else: ?>
+                <span class="px-md py-xs bg-surface-container-high text-on-surface text-label-sm font-bold rounded-full uppercase">Pending</span>
             <?php endif; ?>
         </div>
 
-        <footer>&copy; <?= date('Y') ?> <?= htmlspecialchars(\App\Core\App::config('institution')) ?></footer>
-    </div>
+        <dl class="space-y-lg text-body-sm">
+            <div>
+                <dt class="text-section-label text-outline uppercase">Institusi</dt>
+                <dd class="font-semibold text-on-surface mt-xs"><?= htmlspecialchars(App::config('institution')) ?></dd>
+            </div>
+            <div>
+                <dt class="text-section-label text-outline uppercase">Database</dt>
+                <dd class="font-semibold mt-xs"><?= htmlspecialchars($dbStatus) ?></dd>
+            </div>
+            <?php if ($dbStatus === 'connected'): ?>
+                <div>
+                    <dt class="text-section-label text-outline uppercase">Kriteria Terdaftar</dt>
+                    <dd class="font-semibold mt-xs"><?= (int) $kriteriaCount ?> kriteria (C1–C5)</dd>
+                </div>
+            <?php endif; ?>
+            <?php if ($dbError): ?>
+                <div>
+                    <dt class="text-section-label text-error uppercase">Error</dt>
+                    <dd class="text-error mt-xs"><?= htmlspecialchars($dbError) ?></dd>
+                </div>
+            <?php endif; ?>
+        </dl>
+
+        <?php if ($dbStatus === 'connected'): ?>
+            <a href="<?= htmlspecialchars(App::url('/login')) ?>"
+               class="inline-flex mt-2xl px-3xl py-md bg-primary text-on-primary font-bold rounded-lg hover:bg-primary-container transition-colors">
+                Login ke Sistem
+            </a>
+        <?php else: ?>
+            <ul class="mt-xl text-body-sm text-on-surface-variant list-disc pl-lg space-y-xs">
+                <li>Import <code class="bg-surface-container px-xs rounded">database.sql</code> ke MySQL</li>
+                <li>Sesuaikan kredensial di <code class="bg-surface-container px-xs rounded">config/database.php</code></li>
+                <li>Refresh halaman ini</li>
+            </ul>
+        <?php endif; ?>
+    </section>
+    <p class="text-center text-label-sm text-outline mt-xl">&copy; <?= date('Y') ?> <?= htmlspecialchars(App::config('institution')) ?></p>
+</main>
 </body>
 </html>

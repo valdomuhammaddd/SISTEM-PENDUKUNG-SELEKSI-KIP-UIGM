@@ -171,7 +171,15 @@ class PengajuanKip
     public static function findDetail(int $id): ?array
     {
         $stmt = Database::getConnection()->prepare(
-            'SELECT pk.*, cp.*, u.username AS nim, u.id AS user_id
+            'SELECT
+                pk.id, pk.user_id, pk.no_pengajuan, pk.status, pk.catatan_tolak,
+                pk.jadwal_tes, pk.lokasi_tes, pk.tanggal_daftar, pk.tanggal_kirim,
+                pk.created_at, pk.updated_at,
+                cp.nama_lengkap, cp.nik, cp.no_kk, cp.tempat_lahir, cp.tanggal_lahir,
+                cp.jenis_kelamin, cp.agama, cp.no_hp, cp.email, cp.alamat,
+                cp.asal_sekolah, cp.npsn_sekolah, cp.tahun_lulus, cp.jurusan,
+                cp.program_studi, cp.jalur_masuk,
+                u.username AS nim
              FROM pengajuan_kip pk
              JOIN users u ON u.id = pk.user_id
              JOIN camaba_profiles cp ON cp.user_id = u.id
@@ -182,5 +190,13 @@ class PengajuanKip
         $row = $stmt->fetch();
 
         return $row ?: null;
+    }
+
+    public static function updateJadwalTes(int $id, ?string $jadwalTes, ?string $lokasiTes): void
+    {
+        self::update($id, [
+            'jadwal_tes' => $jadwalTes,
+            'lokasi_tes' => $lokasiTes,
+        ]);
     }
 }
